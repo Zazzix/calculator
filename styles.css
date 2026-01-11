@@ -6,6 +6,65 @@
 }
 
 body {
-    background-color: #333333;
+    background-color: #f5f0e6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
 }
 
+.calculator {
+    display: flex;
+    padding: 24px 16px;
+    border-radius: 12px;
+    flex-direction: column;
+    background-color: #333333;
+    width: 320px;
+}
+
+.screen {
+    background-color: #CCCCCC;
+    color: #222222;
+    height: 75px;
+    width: 288px;
+    margin-bottom: 24px;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: center;
+    gap: 12px;
+    justify-content: center;
+}
+
+.btn-digit {
+    background-color: #666666;
+    color: #FFFFFF;
+}
+
+.operator {
+    background-color: #888888;
+    color: #FFFFFF;
+}
+
+.btn-clear {
+    background-color: #8B0000;
+}
+
+.zero {
+    margin-right: auto;
+    margin-left: 6px;
+}
+
+button {
+    height: 60px;
+    width: 60px;
+    border: none;
+    font-size: 1.125rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border-radius: 8px;
+}
