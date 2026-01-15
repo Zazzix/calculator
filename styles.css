@@ -23,6 +23,9 @@ body {
 }
 
 .screen {
+    display: flex;
+    justify-content: center;
+    align-items: center;
     background-color: #CCCCCC;
     color: #222222;
     height: 75px;
