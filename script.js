@@ -1,13 +1,34 @@
-let a = 0;
-let b = 0;
-let operator;
+let currentInput = '';
+let previousValue = 0;
+let operator = '';
+//let isNewOperation = false;
 const calculator = document.querySelector('.calculator');
 const buttons = calculator.querySelector('.buttons');
 const screen = document.querySelector('.screen')
 
 buttons.addEventListener('click', e => {
-    console.log(e.target.innerHTML);
-    screen.textContent += e.target.innerHTML;
+    console.log(e.target.textContent);
+    currentInput += e.target.textContent
+    screen.textContent = currentInput;
+
+    if (e.target.classList.contains('operator')) {
+        console.log('Operator:', e.target.textContent);
+        operator = e.target.textContent;
+        previousValue = parseFloat(currentInput);
+        currentInput = '';
+        //isNewOperation = true;
+        console.log('previousValue:', previousValue);
+        console.log('currentInput:', currentInput);
+    }
+
+    if (e.target.classList.contains('btn-equal')) {
+        //let a = parseFloat(currentInput)
+        console.log('Передался оператор:', operator, 'a:', parseFloat(currentInput), 'b:', previousValue);
+        currentInput = operate(previousValue, parseFloat(currentInput), operator);
+        console.log(currentInput);
+        screen.textContent = currentInput;
+        //previousValue = currentInput;
+    }
 })
 
 function add(a, b) {
@@ -27,7 +48,7 @@ function divide(a, b) {
 }
 
 function operate(a, b, operator) {
-    let result = 0;
+    let result = 1;
 
     if (operator == '+') {
         result = add(a, b);
@@ -39,5 +60,8 @@ function operate(a, b, operator) {
         result = divide(a, b);
     }
 
+    return result;
 }
+
+//console.log(operate(2, 3, '*'));
 

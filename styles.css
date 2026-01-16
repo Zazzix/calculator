@@ -46,7 +46,10 @@ body {
     color: #FFFFFF;
 }
 
-.operator {
+.operator,
+.btn-equal,
+.btn-decimal,
+.btn-clear {
     background-color: #888888;
     color: #FFFFFF;
 }
