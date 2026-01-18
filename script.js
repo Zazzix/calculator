@@ -1,34 +1,65 @@
 let currentInput = '';
-let previousValue = 0;
+let previousValue;
 let operator = '';
 //let isNewOperation = false;
 const calculator = document.querySelector('.calculator');
 const buttons = calculator.querySelector('.buttons');
-const screen = document.querySelector('.screen')
+const screen = document.querySelector('.screen');
+const clear = document.querySelector('.btn-decimal');
+
+
 
 buttons.addEventListener('click', e => {
-    console.log(e.target.textContent);
-    currentInput += e.target.textContent
-    screen.textContent = currentInput;
+    if (e.target.classList.contains('btn-digit')) {
+        currentInput += e.target.textContent
+        screen.textContent = currentInput;
+    }
+
+
 
     if (e.target.classList.contains('operator')) {
-        console.log('Operator:', e.target.textContent);
         operator = e.target.textContent;
-        previousValue = parseFloat(currentInput);
+        if (currentInput && operator) {
+            previousValue = parseFloat(currentInput);
+        }
+
         currentInput = '';
-        //isNewOperation = true;
-        console.log('previousValue:', previousValue);
-        console.log('currentInput:', currentInput);
     }
 
+
+
+
+
     if (e.target.classList.contains('btn-equal')) {
-        //let a = parseFloat(currentInput)
-        console.log('Передался оператор:', operator, 'a:', parseFloat(currentInput), 'b:', previousValue);
-        currentInput = operate(previousValue, parseFloat(currentInput), operator);
-        console.log(currentInput);
-        screen.textContent = currentInput;
-        //previousValue = currentInput;
+        if (!operator) {
+            return;
+        }
+        if (currentInput === '') {
+            return;
+        }
+
+        previousValue = operate(parseFloat(previousValue), parseFloat(currentInput), operator);
+        screen.textContent = previousValue;
+        currentInput = '';
+        operator = ''
+        console.log('current:', currentInput, 'previous:', previousValue, 'oper:', operator);
     }
+
+    if (e.target.classList.contains('btn-clear')) {
+        currentInput = '';
+        previousValue = 0;
+        operator = '';
+        screen.textContent = currentInput;
+    }
+
+    if (e.target.classList.contains('btn-decimal')) {
+        if (currentInput.includes('.') || currentInput === '') {
+            return;
+        }
+
+        currentInput += e.target.textContent
+    }
+
 })
 
 function add(a, b) {
@@ -48,7 +79,7 @@ function divide(a, b) {
 }
 
 function operate(a, b, operator) {
-    let result = 1;
+    let result = 0;
 
     if (operator == '+') {
         result = add(a, b);
@@ -62,6 +93,4 @@ function operate(a, b, operator) {
 
     return result;
 }
-
-//console.log(operate(2, 3, '*'));
 
